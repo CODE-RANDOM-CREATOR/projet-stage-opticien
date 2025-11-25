@@ -1,0 +1,1549 @@
+/* ================================
+   PALETTE DE COULEURS (variables CSS)
+   ================================ */
+:root {
+  /* PALETTE PRINCIPALE DU SITE — LE COMPTOIR DES OPTICIENS*/
+
+  /* Couleurs identitaires */
+  --vert-olive: #87986c; /* Couleur principale du site */
+  --accent: #b5c497; /* Vert clair utilisé pour les survols et appels à l’action */
+  --beige-clair: #f2f1ed; /* Couleur d’arrière-plan douce (sections, footer, etc.) */
+  --gris-sable: #d9d8d2; /* Teinte neutre intermédiaire pour équilibrer les contrastes */
+
+  /* Couleurs de texte */
+  --texte-noir: #2f2f2f; /* Texte standard (noir doux) */
+  --texte-clair: #f5f5f5; /* Texte sur fond sombre */
+  --gris-fonce: #58595b; /* Gris profond pour les éléments secondaires */
+  --gris-clair: #e7e9e7; /* Gris clair pour fonds, cartes ou boutons */
+
+  /* Couleurs verre / effets */
+  --verre-bordure: rgba(
+    255,
+    255,
+    255,
+    0.25
+  ); /* Bordure translucide pour effets glassmorphism */
+  --verre-ombre: rgba(0, 0, 0, 0.08); /* Ombre douce pour profondeur visuelle */
+}
+
+/* ================================
+    RESET GLOBAL
+   ================================ */
+* {
+  margin: 0; /* Supprime toutes les marges par défaut des éléments */
+  padding: 0; /* Supprime tous les espacements internes par défaut */
+  box-sizing: border-box; /* Inclut les bordures et padding dans la largeur totale */
+}
+
+html,
+body {
+  width: 100%; /* Force le corps du document à occuper toute la largeur de la fenêtre */
+  overflow-x: hidden; /* Empêche l'apparition d'une barre de défilement horizontale */
+  background-color: var(
+    --beige-clair
+  ); /* Définit la couleur de fond principale du site */
+  color: var(--texte-principal); /* Définit la couleur de texte globale */
+  font-family: "Lato", sans-serif; /* Applique la police principale à tout le site */
+  line-height: 1.6; /* Définit l’espacement vertical entre les lignes de texte */
+}
+
+/* ================================
+    HEADER — Glassmorphism accentué et colorisé
+   ================================ */
+.header {
+  position: fixed; /* Fixe le header en haut de la page, même lors du défilement */
+  top: 0; /* Aligne le header en haut du viewport */
+  left: 0; /* Aligne le header à gauche du viewport */
+  width: 100%; /* Fait occuper toute la largeur de la fenêtre */
+  height: 80px; /* Définit une hauteur fixe pour le header */
+  z-index: 999; /* Place le header au-dessus des autres éléments de la page */
+  background: color-mix(
+    in srgb,
+    var(--vert-olive) 60%,
+    transparent
+  ); /* Applique une couleur semi-transparente avec effet de mélange */
+  backdrop-filter: blur(20px) saturate(2); /* Ajoute un effet de flou et de saturation en arrière-plan */
+  -webkit-backdrop-filter: blur(20px) saturate(2); /* Version compatible avec Safari */
+  border-bottom: 1px solid var(--verre-bordure); /* Ajoute une fine bordure en bas du header */
+  box-shadow: inset 0 1px 0 var(--verre-bordure),
+    0 8px 25px var(--verre-bordure); /* Ajoute un effet d’ombre interne et externe douce */
+  color: var(
+    --texte-clair
+  ); /* Définit la couleur du texte et des icônes du header */
+}
+
+.header::before,
+.header::after {
+  content: ""; /* Crée deux pseudo-éléments vides pour des lignes décoratives */
+  position: absolute; /* Positionne ces lignes par rapport au header */
+  left: 20px; /* Espace de 20px depuis le bord gauche du header */
+  right: 20px; /* Espace de 20px depuis le bord droit du header */
+  height: 1px; /* Définit une fine épaisseur de ligne */
+  background-color: var(
+    --verre-bordure
+  ); /* Utilise la couleur de bordure translucide */
+  pointer-events: none; /* Empêche toute interaction de la souris sur ces éléments */
+}
+
+.header::before {
+  top: 8px; /* Place la première ligne à 8px du haut du header */
+}
+
+.header::after {
+  bottom: 8px; /* Place la seconde ligne à 8px du bas du header */
+}
+
+/* ================================
+    MOBILE : burger + titre + panier — centrage parfait
+   ================================ */
+.header {
+  display: flex; /* Utilise Flexbox pour gérer la disposition interne du header */
+  align-items: center; /* Aligne verticalement les éléments au centre du header */
+  justify-content: center; /* Centre horizontalement le contenu du header */
+  height: 80px; /* Définit une hauteur fixe pour le header */
+}
+
+.header-mobile {
+  display: flex; /* Active Flexbox pour organiser les éléments du header mobile */
+  justify-content: space-between; /* Espace équitablement les éléments à gauche et à droite */
+  align-items: center; /* Centre verticalement les icônes et le logo */
+  width: 100%; /* Le header mobile prend toute la largeur disponible */
+  max-width: 100%; /* Empêche le débordement horizontal */
+  box-sizing: border-box; /* Inclut les bordures et padding dans la largeur totale */
+  padding-top: 0.6rem; /* Ajoute un petit espace au-dessus du contenu */
+  padding-bottom: 0.6rem; /* Ajoute un petit espace en dessous du contenu */
+  padding-inline: 1.5rem; /* Ajoute des marges internes à gauche et à droite */
+  position: relative; /* Permet de positionner des éléments enfants en absolu si nécessaire */
+  top: 11px; /* Décale légèrement le header mobile vers le bas */
+}
+
+.icone-burger img,
+.icone-panier img {
+  width: 26px; /* Définit une largeur fixe pour les icônes du menu et du panier */
+  height: 26px; /* Définit une hauteur fixe pour garder les proportions */
+  display: block; /* Supprime les espaces indésirables sous l’image */
+  filter: invert(
+    1
+  ); /* Inverse les couleurs pour rendre les icônes blanches sur fond foncé */
+}
+
+.icone-panier {
+  flex-shrink: 0; /* Empêche l’icône du panier de rétrécir si l’espace est limité */
+}
+
+.logo-mobile h1 {
+  margin: 0; /* Supprime les marges par défaut du titre */
+  text-align: center; /* Centre le texte horizontalement */
+  font-size: 1rem; /* Définit la taille de la police du logo */
+  line-height: 0.8; /* Réduit l’espacement vertical entre les lignes */
+  text-transform: uppercase; /* Met le texte en majuscules */
+  font-weight: 700; /* Applique une graisse forte au texte */
+  letter-spacing: 0.05em; /* Écarte légèrement les lettres pour une meilleure lisibilité */
+  color: var(
+    --texte-clair
+  ); /* Applique la couleur claire définie dans les variables */
+}
+
+.logo-mobile strong {
+  display: block; /* Force l’élément à s’afficher sur une nouvelle ligne */
+  font-weight: 700; /* Renforce le contraste typographique du mot principal */
+}
+
+.logo-mobile em {
+  display: block; /* Affiche le texte en italique sur une nouvelle ligne */
+  font-style: normal; /* Supprime l’italique par défaut de la balise <em> */
+  font-weight: 400; /* Applique une graisse plus légère */
+  opacity: 0.95; /* Rend le texte légèrement transparent pour un effet doux */
+}
+
+/* ================================
+    DESKTOP / TABLETTE : barre de nav
+   ================================ */
+.nav-principale {
+  background: transparent; /* Le fond de la navigation est transparent pour laisser voir l’arrière-plan */
+  width: 100%; /* La barre de navigation prend toute la largeur disponible */
+  height: 100%; /* La hauteur s’ajuste à celle du conteneur parent */
+  display: flex; /* Active Flexbox pour disposer les éléments horizontalement */
+  justify-content: center; /* Centre les liens de navigation horizontalement */
+  align-items: center; /* Centre les éléments verticalement dans la barre */
+}
+
+.nav-principale ul {
+  list-style: none; /* Supprime les puces par défaut de la liste */
+  display: flex; /* Dispose les éléments de la liste sur une seule ligne */
+  justify-content: center; /* Centre les éléments horizontalement dans la liste */
+  gap: 3rem; /* Ajoute un espacement de 3rem entre chaque lien */
+  padding: 0; /* Supprime le padding par défaut du <ul> */
+  margin: 0; /* Supprime les marges par défaut du <ul> */
+}
+
+.nav-principale a {
+  text-decoration: none; /* Supprime le soulignement par défaut des liens */
+  color: var(
+    --texte-clair
+  ); /* Utilise la couleur de texte claire définie dans les variables */
+  font-weight: 600; /* Rend le texte légèrement gras pour une meilleure lisibilité */
+  font-size: 0.95rem; /* Définit une taille de police modérée pour les liens */
+  letter-spacing: 0.03em; /* Écarte légèrement les lettres pour un rendu plus aéré */
+  text-transform: uppercase; /* Met tout le texte des liens en majuscules */
+  transition: opacity 0.3s ease, transform 0.2s ease; /* Ajoute une transition fluide sur la transparence et les mouvements (au survol par exemple) */
+}
+
+.nav-principale a:hover {
+  opacity: 0.8; /* Réduit légèrement l’opacité du lien au survol pour un effet visuel doux */
+  transform: translateY(
+    -1px
+  ); /* Fait remonter le lien de 1 pixel pour donner une impression de mouvement */
+}
+
+.btn-rdv {
+  border: none; /* Supprime toute bordure par défaut du bouton */
+  background: none; /* Enlève l’arrière-plan pour qu’il soit transparent */
+  color: var(--texte-clair); /* Applique la couleur claire au texte du bouton */
+  font-weight: 600; /* Rend le texte légèrement gras pour une meilleure lisibilité */
+  font-size: 0.95rem; /* Définit une taille de police moyenne */
+  letter-spacing: 0.03em; /* Écarte légèrement les lettres pour plus de clarté */
+  text-transform: uppercase; /* Met le texte du bouton en majuscules */
+  transition: transform 0.25s ease-in-out, opacity 0.25s ease-in-out; /* Ajoute une animation fluide sur la taille et la transparence au survol */
+  cursor: pointer; /* Change le curseur en main pour indiquer que c’est cliquable */
+}
+
+.btn-rdv:hover {
+  transform: scale(1.15); /* Agrandit légèrement le bouton au survol */
+  opacity: 0.9; /* Diminue un peu la transparence pour un effet d’interaction visuel */
+}
+
+/* ================================
+    RESPONSIVE BREAKPOINTS
+   ================================ */
+@media (max-width: 768px) {
+  .header-mobile-only {
+    display: block; /* Affiche les éléments réservés à la version mobile quand la largeur est ≤ 768px */
+  }
+  .header-desktop-only {
+    display: none; /* Masque les éléments réservés à la version desktop sur mobile */
+  }
+}
+
+@media (min-width: 769px) {
+  .header-mobile-only {
+    display: none; /* Cache la version mobile quand l’écran dépasse 769px de largeur */
+  }
+  .header-desktop-only {
+    display: block; /* Affiche la version desktop uniquement sur les écrans plus larges que 768px */
+  }
+}
+
+/* ================================
+    SECTION PERSPECTIVE SLIDER
+   ================================ */
+.perspective-slider {
+  position: relative; /* Positionne le slider par rapport à son conteneur parent pour gérer les éléments en absolu */
+  width: 100vw; /* Le slider occupe toute la largeur de la fenêtre du navigateur */
+  height: 70vh; /* Définit une hauteur proportionnelle à 70% de la hauteur visible de la fenêtre */
+  overflow: hidden; /* Masque les éléments qui dépassent du cadre visible du slider */
+  margin-top: -80px; /* Décale le slider légèrement vers le haut, souvent pour l’intégrer sous un header fixe */
+}
+
+.perspective-slider .container {
+  position: relative; /* Permet aux éléments internes positionnés en absolu de se baser sur ce conteneur */
+  width: 100%; /* Le conteneur occupe toute la largeur disponible */
+  height: 100%; /* Le conteneur occupe toute la hauteur du slider */
+  overflow: hidden; /* Empêche le dépassement des éléments internes hors du conteneur */
+}
+
+/* Slides */
+.perspective-slider .slide .item {
+  width: 200px; /* Largeur fixe de chaque élément (carte) du slider */
+  height: 300px; /* Hauteur fixe de chaque élément du slider */
+  position: absolute; /* Positionne chaque item librement à l’intérieur du slider */
+  top: 65%; /* Position verticale de départ des éléments (environ au centre du slider) */
+  transform: translateY(
+    -50%
+  ); /* Centre l’élément verticalement par rapport à sa propre hauteur */
+  border-radius: 20px; /* Arrondit les coins des cartes pour un effet plus doux */
+  box-shadow: 0 30px 50px rgba(0, 0, 0, 0.4); /* Ajoute une ombre portée pour créer de la profondeur */
+  background-position: center; /* Centre l’image d’arrière-plan de chaque slide */
+  background-size: cover; /* Fait en sorte que l’image couvre toute la surface sans être déformée */
+  transition: 0.5s; /* Définit une transition fluide pour les transformations (rotation, mouvement, etc.) */
+}
+
+.perspective-slider .slide .item:nth-child(1),
+.perspective-slider .slide .item:nth-child(2) {
+  top: 0; /* Place les deux premiers éléments en haut du conteneur */
+  left: 0; /* Aligne les deux premiers éléments sur le bord gauche */
+  width: 100%; /* Fait en sorte qu’ils occupent toute la largeur du slider */
+  height: 100%; /* Fait en sorte qu’ils couvrent toute la hauteur du slider */
+  transform: none; /* Supprime toute transformation (pas de décalage ni rotation) */
+  border-radius: 0; /* Supprime les coins arrondis pour ces éléments principaux */
+}
+
+.perspective-slider .slide .item:nth-child(3) {
+  left: 50%; /* Place le troisième élément au centre du slider */
+}
+
+.perspective-slider .slide .item:nth-child(4) {
+  left: calc(
+    50% + 220px
+  ); /* Positionne le quatrième élément un peu plus à droite */
+}
+
+.perspective-slider .slide .item:nth-child(5) {
+  left: calc(
+    50% + 440px
+  ); /* Place le cinquième élément encore plus à droite, espacé régulièrement */
+}
+
+.perspective-slider .slide .item:nth-child(n + 6) {
+  left: calc(
+    50% + 660px
+  ); /* Positionne tous les éléments au-delà du cinquième plus loin à droite */
+  opacity: 0; /* Les rend invisibles pour ne pas surcharger la vue */
+}
+
+/* Contenu du slider */
+.perspective-slider .item .content {
+  position: absolute; /* Positionne le contenu librement à l’intérieur de chaque slide */
+  top: 50%; /* Centre verticalement le bloc de texte dans la carte */
+  left: 100px; /* Crée un décalage du texte par rapport au bord gauche */
+  transform: translateY(
+    -50%
+  ); /* Centre précisément le contenu sur l’axe vertical */
+  width: 420px; /* Définit la largeur maximale du bloc texte pour une lecture confortable */
+  text-align: left; /* Aligne le texte à gauche pour une meilleure lisibilité */
+  color: var(
+    --texte-clair
+  ); /* Utilise la couleur de texte claire définie dans les variables globales */
+  font-family: "Lato", sans-serif; /* Définit la police principale du texte */
+  display: none; /* Cache le contenu par défaut (il apparaîtra sur la slide active) */
+  z-index: 5; /* Place le contenu au-dessus de l’image de fond et des autres éléments */
+  text-shadow: 0 3px 6px rgba(0, 0, 0, 0.65), 0 0 20px rgba(0, 0, 0, 0.45); /* Ajoute des ombres au texte pour améliorer le contraste sur fond clair ou sombre */
+}
+
+.perspective-slider .slide .item:nth-child(2) .content {
+  display: block; /* Affiche le contenu uniquement sur la deuxième slide (slide active) */
+}
+
+.perspective-slider .content h1 {
+  font-size: clamp(
+    2rem,
+    4vw,
+    3.5rem
+  ); /* Taille de police adaptative selon la taille de l’écran */
+  line-height: 1.3; /* Espacement vertical entre les lignes pour un bon équilibre visuel */
+  text-transform: uppercase; /* Met le texte en majuscules pour un style plus percutant */
+  font-weight: 700; /* Applique une graisse de texte épaisse (bold) */
+  opacity: 0; /* Le texte est initialement invisible avant l’animation */
+  animation: ps-animate 1s ease-in-out 0.2s forwards; /* Lance une animation d’apparition avec délai et transition fluide */
+  color: var(
+    --texte-clair
+  ); /* Utilise la couleur de texte claire depuis les variables globales */
+  letter-spacing: 0.03em; /* Espacement léger entre les lettres pour plus de lisibilité */
+}
+
+.perspective-slider .content p {
+  margin-top: 0.8rem; /* Espace au-dessus du paragraphe */
+  margin-bottom: 1.2rem; /* Espace en dessous pour séparer du bouton ou autre texte */
+  opacity: 0; /* Le texte est invisible avant son animation */
+  animation: ps-animate 1s ease-in-out 0.5s forwards; /* Animation d’apparition avec un léger décalage pour un effet progressif */
+  color: var(--texte-clair); /* Couleur claire pour ressortir sur le fond */
+  font-size: 1.05rem; /* Taille de texte adaptée à la lecture */
+  line-height: 1.5; /* Hauteur de ligne confortable pour améliorer la lisibilité */
+}
+
+.perspective-slider .content button {
+  padding: 12px 26px; /* Définit les marges internes du bouton (haut/bas et gauche/droite) */
+  border: none; /* Supprime la bordure par défaut du bouton */
+  cursor: pointer; /* Change le curseur en main au survol pour indiquer un élément cliquable */
+  opacity: 0; /* Rend le bouton invisible avant l’animation */
+  animation: ps-animate 1s ease-in-out 0.8s forwards; /* Anime progressivement l’apparition du bouton */
+  background: rgba(
+    255,
+    255,
+    255,
+    0.4
+  ); /* Donne un fond semi-transparent façon verre dépoli */
+  color: var(
+    --gris-fonce
+  ); /* Définit la couleur du texte du bouton via une variable globale */
+  font-weight: 600; /* Applique une graisse de texte moyenne pour une meilleure lisibilité */
+  border-radius: 8px; /* Arrondit les coins du bouton */
+  border: 1px solid var(--texte-clair); /* Ajoute une fine bordure claire autour du bouton */
+  backdrop-filter: blur(
+    6px
+  ); /* Applique un effet de flou en arrière-plan (effet glassmorphism) */
+  transition: 0.3s; /* Rend les changements (ex. survol) fluides et progressifs */
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.4); /* Ajoute une ombre portée pour donner de la profondeur */
+}
+
+.perspective-slider .content button:hover {
+  background: var(
+    --vert-olive
+  ); /* Change la couleur de fond au survol pour attirer l’attention */
+  transform: scale(1.05); /* Agrandit légèrement le bouton lors du survol */
+}
+
+@keyframes ps-animate {
+  from {
+    opacity: 0; /* L’élément est invisible au début de l’animation */
+    transform: translateY(
+      40px
+    ); /* L’élément démarre légèrement en dessous de sa position finale */
+    filter: blur(
+      12px
+    ); /* Un flou est appliqué pour un effet d’apparition douce */
+  }
+  to {
+    opacity: 1; /* L’élément devient complètement visible */
+    transform: translateY(0); /* Il reprend sa position normale */
+    filter: blur(0); /* Le flou disparaît progressivement */
+  }
+}
+
+/* Boutons navigation */
+.perspective-slider .button {
+  width: 100%; /* Les boutons occupent toute la largeur du slider */
+  text-align: center; /* Centre les boutons horizontalement */
+  position: absolute; /* Positionne le conteneur de boutons de manière flottante dans le slider */
+  bottom: 20px; /* Place le bloc de boutons à 20px du bas du slider */
+}
+
+.perspective-slider .button button {
+  width: 42px; /* Largeur fixe du bouton de navigation */
+  height: 38px; /* Hauteur fixe du bouton */
+  border-radius: 8px; /* Coins arrondis pour un style moderne */
+  border: 1px solid var(--texte-clair); /* Bordure fine claire pour contraste */
+  background: rgba(
+    255,
+    255,
+    255,
+    0.4
+  ); /* Fond semi-transparent façon verre dépoli */
+  color: var(--gris-fonce); /* Couleur du texte/icône à l’intérieur du bouton */
+  cursor: pointer; /* Change le curseur pour indiquer que le bouton est cliquable */
+  margin: 0 6px; /* Espacement horizontal entre les boutons */
+  transition: 0.3s; /* Adoucit la transition au survol */
+  backdrop-filter: blur(4px); /* Ajoute un flou sur l’arrière-plan du bouton */
+}
+
+.perspective-slider .button button:hover {
+  background: var(--vert-olive); /* Change la couleur de fond lors du survol */
+  color: #000; /* Le texte ou l’icône devient noir pour un meilleur contraste */
+}
+
+/* =========================================================
+    FIX MOBILE — GARDER LE TEXTE À GAUCHE + RESSERRER LE PARAGRAPHE
+   ========================================================= */
+@media (max-width: 768px) {
+  /* ===============================
+      Contenu texte à gauche
+     =============================== */
+  .perspective-slider .item .content {
+    width: 75%; /* Limite la largeur du bloc texte pour un meilleur équilibre visuel sur mobile */
+    left: 30px; /* Décale légèrement le texte depuis le bord gauche de l’écran */
+    top: 55%; /* Positionne verticalement le bloc un peu plus bas que le centre */
+    transform: translateY(-50%); /* Centre le texte sur l’axe vertical */
+    text-align: left; /* Aligne le texte à gauche pour une lecture plus naturelle sur mobile */
+  }
+
+  .perspective-slider .content h1 {
+    font-size: clamp(
+      1.4rem,
+      5vw,
+      2rem
+    ); /* Taille adaptative du titre selon la largeur d’écran */
+    max-width: 30ch; /* Limite la longueur de ligne pour éviter un titre trop long */
+    line-height: 1.3; /* Espacement vertical équilibré pour le titre */
+  }
+
+  /* Paragraphe plus resserré sans changer sa position */
+  .perspective-slider .content p {
+    font-size: 0.95rem; /* Taille du texte ajustée pour le mobile */
+    line-height: 1.4; /* Réduit légèrement l’interligne pour compacter le texte */
+    max-width: 20ch; /* Restreint la largeur du texte pour une meilleure lisibilité */
+    white-space: normal; /* Permet le retour à la ligne automatique du texte */
+    word-wrap: break-word; /* Coupe les mots longs si nécessaire pour éviter le débordement */
+    margin-bottom: 1rem; /* Garde un espace entre le texte et le bouton */
+  }
+
+  /* ===============================
+     Cartes du slider
+     =============================== */
+  .perspective-slider .slide .item {
+    top: 58%; /* Positionne les cartes légèrement plus bas que le centre du slider */
+    transform: translateY(
+      -50%
+    ); /* Centre verticalement les cartes dans la section */
+    width: 160px; /* Réduit la largeur des cartes pour une meilleure adaptation mobile */
+    height: 240px; /* Définit une hauteur cohérente avec le format vertical */
+  }
+
+  .perspective-slider .slide .item:nth-child(4) {
+    left: calc(
+      50% + 180px
+    ); /* Positionne la quatrième carte avec un décalage modéré à droite */
+  }
+
+  .perspective-slider .slide .item:nth-child(5) {
+    left: calc(
+      50% + 360px
+    ); /* Positionne la cinquième carte encore plus à droite pour garder la perspective */
+  }
+
+  /* ===============================
+      Section globale
+     =============================== */
+  .perspective-slider {
+    height: 60vh; /* Définit la hauteur du slider à 60% de la hauteur visible de la fenêtre pour un bon équilibre visuel */
+  }
+}
+
+/* ================================
+    MISE EN PAGE GLOBALE
+   ================================ */
+body {
+  padding-top: 80px; /* Ajoute un espace en haut du corps pour compenser la hauteur de l’en-tête fixe */
+}
+
+/* ================================
+    SECTION : Présentation du cabinet
+   ================================ */
+.section-presentation {
+  background-color: var(
+    --vert-olive
+  ); /* Définit la couleur de fond principale de la section */
+
+  /* Réduction de la hauteur visuelle */
+  padding-block: clamp(
+    2.5rem,
+    5vw,
+    4rem
+  ); /* Définit un espacement vertical adaptable selon la taille de l’écran */
+  margin-bottom: 0; /* Supprime toute marge inférieure inutile */
+
+  display: flex; /* Utilise Flexbox pour aligner les éléments enfants */
+  align-items: center; /* Centre verticalement le contenu dans la section */
+}
+
+.section-presentation .contenu {
+  max-width: 1200px; /* Limite la largeur du contenu pour une meilleure lisibilité sur grand écran */
+  margin-inline: auto; /* Centre le bloc horizontalement dans la section */
+  padding-inline: clamp(
+    2rem,
+    5vw,
+    4rem
+  ); /* Définit des marges internes horizontales réactives */
+  display: grid; /* Utilise une grille pour séparer le texte et l’image */
+  gap: clamp(
+    3rem,
+    5vw,
+    5rem
+  ); /* Ajoute un espace flexible entre les colonnes */
+  align-items: center; /* Aligne verticalement les éléments de la grille */
+}
+
+.section-presentation .texte h2 {
+  font-family: "DM Sans", sans-serif; /* Définit la police principale du titre */
+  font-size: clamp(
+    2rem,
+    4vw,
+    2.75rem
+  ); /* Taille du titre adaptée à la taille de l’écran */
+  font-weight: 700; /* Met le texte en gras pour une meilleure hiérarchie visuelle */
+  color: var(
+    --texte-clair
+  ); /* Utilise la couleur de texte claire définie dans les variables */
+  text-transform: uppercase; /* Met le titre en majuscules pour renforcer sa présence */
+  line-height: 1.1; /* Ajuste l’interlignage pour plus de compacité */
+  margin-bottom: 1.5rem; /* Ajoute un espacement sous le titre */
+  border-bottom: 2px solid var(--vert-olive); /* Ajoute une ligne de séparation décorative sous le titre */
+  padding-bottom: 0.5rem; /* Crée un léger espace entre le texte et la bordure inférieure */
+  max-width: 90%; /* Limite la largeur du titre pour éviter les lignes trop longues */
+}
+
+.section-presentation .texte p {
+  font-family: "DM Sans", sans-serif; /* Définit la police pour le texte des paragraphes */
+  font-size: 1rem; /* Taille standard du texte pour une bonne lisibilité */
+  line-height: 1.7; /* Espacement vertical confortable entre les lignes */
+  color: var(--texte-clair); /* Applique une couleur de texte claire */
+  margin-bottom: 1.2rem; /* Ajoute un espace sous chaque paragraphe */
+  max-width: 95%; /* Limite la largeur pour éviter les lignes trop longues */
+}
+
+/* Supprime le vide si le dernier paragraphe est suivi directement d’une autre section */
+.section-presentation .texte p:last-child {
+  margin-bottom: 0; /* Évite un espace inutile à la fin du dernier paragraphe */
+}
+
+.section-presentation .image {
+  display: flex; /* Utilise Flexbox pour positionner l’image */
+  justify-content: center; /* Centre l’image horizontalement */
+  margin: 0; /* Supprime toute marge autour du conteneur d’image */
+}
+
+.section-presentation .image img {
+  width: 100%; /* L’image occupe toute la largeur de son conteneur */
+  max-width: 420px; /* Limite la taille maximale de l’image sur grand écran */
+  height: auto; /* Préserve les proportions originales de l’image */
+  border-radius: 6px; /* Arrondit légèrement les coins de l’image */
+  object-fit: cover; /* Fait en sorte que l’image remplisse son conteneur sans déformation */
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.12); /* Ajoute une ombre douce pour donner du relief */
+}
+
+/* =========================
+    VERSION MOBILE
+   ========================= */
+@media (max-width: 768px) {
+  .section-presentation .contenu {
+    grid-template-columns: 1fr; /* Passe la grille en une seule colonne pour le mobile */
+    text-align: left; /* Aligne le texte à gauche pour une lecture plus naturelle */
+    padding-inline: clamp(
+      1rem,
+      5vw,
+      1.8rem
+    ); /* Définit des marges horizontales adaptatives */
+  }
+
+  .section-presentation .texte h2 {
+    text-align: left; /* Garde le titre aligné à gauche */
+    margin-inline: 0; /* Supprime toute marge latérale inutile */
+    padding-left: clamp(
+      0.5rem,
+      3vw,
+      1rem
+    ); /* Ajoute un léger retrait à gauche pour l’aération */
+  }
+
+  .section-presentation .texte p {
+    text-align: left; /* Aligne les paragraphes à gauche */
+    margin-inline: 0; /* Supprime toute marge latérale */
+    line-height: 1.6; /* Ajuste légèrement l’interlignage pour le petit écran */
+    padding-left: clamp(
+      0.5rem,
+      3vw,
+      1rem
+    ); /* Crée un alignement cohérent avec le titre */
+  }
+
+  /* Correction : image centrée et équilibrée horizontalement */
+  .section-presentation .image {
+    margin-top: 2rem; /* Ajoute un espace entre le texte et l’image */
+    display: flex; /* Utilise Flexbox pour gérer le positionnement de l’image */
+    justify-content: center; /* Centre l’image horizontalement */
+    padding-inline: clamp(
+      0.8rem,
+      4vw,
+      1.2rem
+    ); /* Garde des marges équilibrées à gauche et à droite */
+  }
+
+  .section-presentation .image img {
+    max-width: 320px; /* Taille maximale de l’image sur mobile */
+    width: 100%; /* L’image s’adapte à la largeur du conteneur */
+    border-radius: 6px; /* Coins légèrement arrondis */
+    object-fit: cover; /* Ajuste l’image sans la déformer */
+    object-position: center; /* Centre l’image dans son cadre */
+  }
+}
+
+/* =========================
+    VERSION TABLETTE UNIQUEMENT
+    (entre 769px et 1024px)
+    Correction : éloigne l'image du bord droit
+   ========================= */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .section-presentation .contenu {
+    grid-template-columns: 55% 45%; /* Définit une répartition équilibrée entre le texte et l’image */
+    padding-inline: 3rem; /* Ajoute des marges latérales pour éviter que le contenu touche les bords */
+  }
+
+  .section-presentation .image {
+    justify-content: flex-end; /* Aligne l’image sur le côté droit du conteneur */
+  }
+
+  .section-presentation .image img {
+    max-width: 380px; /* Définit une taille adaptée à la résolution des tablettes */
+    margin-right: 3.5rem; /* Crée un espace visuel entre l’image et le bord droit du navigateur */
+  }
+}
+
+/* =========================
+    VERSION DESKTOP UNIQUEMENT
+    (au-delà de 1024px)
+   ========================= */
+@media (min-width: 1025px) {
+  .section-presentation .contenu {
+    grid-template-columns: 60% 40%; /* Répartition classique : texte plus large que l’image */
+    padding-inline: clamp(
+      3rem,
+      7vw,
+      5rem
+    ); /* Marges horizontales adaptatives selon la largeur d’écran */
+  }
+
+  .section-presentation .image {
+    justify-content: flex-end; /* Aligne l’image sur le bord droit de la section */
+  }
+
+  .section-presentation .image img {
+    max-width: 420px; /* Taille maximale de l’image sur grand écran */
+  }
+
+  /* Typographie */
+  .section-presentation .texte h2 {
+    font-size: clamp(
+      2.4rem,
+      3vw,
+      3.2rem
+    ); /* Agrandit le titre pour plus de présence sur desktop */
+  }
+
+  .section-presentation .texte p {
+    font-size: 1.15rem; /* Texte légèrement plus grand pour un confort de lecture */
+    line-height: 1.8; /* Espacement vertical plus généreux pour l’aération */
+    max-width: 85%; /* Réduit la largeur de ligne pour une meilleure lisibilité */
+  }
+}
+
+/* =========================================================
+    SECTION — SERVICES DU MAGASIN
+    Présente les 4 grands domaines du comptoir des opticiens
+   ========================================================= */
+
+.section-services {
+  background-color: var(
+    --gris-fonce
+  ); /* Définit la couleur de fond principale de la section */
+  margin-top: 0 !important; /* Supprime toute marge externe en haut de la section */
+  padding-top: 0 !important; /* Élimine l’espace intérieur supérieur */
+  padding: 0 !important; /* Supprime tous les espacements internes restants */
+}
+
+/* CONTENEUR PRINCIPAL — Grille responsive */
+.grille-services {
+  display: grid; /* Active le modèle de mise en page en grille */
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(320px, 1fr)
+  ); /* Crée des colonnes flexibles qui s’ajustent automatiquement à la largeur disponible */
+  gap: 4px; /* Définit un petit espace entre les éléments pour un effet de séparation */
+  background-color: var(
+    --vert-olive
+  ); /* Couleur de fond visible entre les blocs de la grille */
+  overflow: hidden; /* Masque tout contenu dépassant de la grille */
+}
+
+/* BLOC INDIVIDUEL — Chaque service (image + texte) */
+.service {
+  position: relative; /* Permet de positionner des éléments internes (comme le titre) en absolu */
+  overflow: hidden; /* Masque le contenu qui dépasse du bloc, utile pour les effets de survol */
+  height: 360px; /* Définit une hauteur fixe standard sur desktop */
+  cursor: pointer; /* Indique que le bloc est cliquable ou interactif */
+  border-radius: 0px; /* Coins carrés pour garder une apparence nette et cohérente */
+}
+
+/* IMAGE DE CHAQUE SERVICE */
+.service img {
+  width: 100%; /* L’image occupe toute la largeur du bloc parent */
+  height: 100%; /* L’image remplit toute la hauteur du bloc parent */
+  object-fit: cover; /* Conserve le ratio d’origine sans déformation tout en remplissant le cadre */
+  filter: brightness(
+    65%
+  ); /* Assombrit légèrement l’image pour améliorer la lisibilité du texte */
+  transition: transform 0.5s ease, filter 0.5s ease; /* Ajoute un effet fluide pour le zoom et la luminosité au survol */
+}
+
+/* TITRE CENTRÉ SUR L’IMAGE */
+.service h3 {
+  position: absolute; /* Permet de positionner le texte par rapport au conteneur parent (.service) */
+  top: 50%; /* Place le texte verticalement au milieu du bloc */
+  left: 50%; /* Place le texte horizontalement au centre du bloc */
+  transform: translate(
+    -50%,
+    -50%
+  ); /* Centre parfaitement le texte sur les deux axes */
+  color: var(
+    --texte-clair
+  ); /* Utilise une couleur claire pour contraster sur le fond sombre */
+  font-family: "DM Sans", sans-serif; /* Police principale du site */
+  font-size: 1.6rem; /* Taille de texte adaptée à la lecture sur image */
+  text-transform: uppercase; /* Met le texte en majuscules pour plus d’impact */
+  text-align: center; /* Centre le texte à l’intérieur de son bloc */
+  letter-spacing: 0.05em; /* Espacement léger entre les lettres pour plus d’aération */
+  z-index: 2; /* Place le texte au-dessus de l’image */
+  transition: transform 0.3s ease, opacity 0.3s ease; /* Effet fluide lors des interactions (ex. survol) */
+}
+
+/* EFFETS AU SURVOL (HOVER) */
+.service:hover img {
+  transform: scale(
+    1.08
+  ); /* Agrandit légèrement l’image pour créer un effet de zoom au survol */
+  filter: brightness(
+    80%
+  ); /* Éclaircit un peu l’image pour renforcer le contraste */
+}
+
+.service:hover h3 {
+  transform: translate(-50%, -50%) scale(1.05); /* Ajoute un léger agrandissement du texte au survol */
+  opacity: 1; /* Rend le texte entièrement visible avec un effet de fondu doux */
+}
+
+/* =========================================================
+    RESPONSIVE — VERSION TABLETTE (769px à 1024px)
+   ========================================================= */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .section-services {
+    padding-top: 0 !important; /* Supprime complètement l’espace supérieur de la section */
+    padding-block: clamp(
+      1.5rem,
+      4vw,
+      3rem
+    ); /* Ajuste l’espace vertical pour mieux équilibrer la mise en page tablette */
+  }
+
+  .grille-services {
+    grid-template-columns: repeat(
+      2,
+      1fr
+    ); /* Affiche deux colonnes (deux images par ligne) sur tablette */
+    gap: 4px; /* Espace entre les blocs d’images, léger pour garder un effet compact */
+  }
+
+  .service {
+    height: 300px; /* Réduit la hauteur des blocs pour adapter la proportion à l’écran tablette */
+  }
+
+  .service h3 {
+    font-size: 1.3rem; /* Diminue la taille du titre pour une meilleure lisibilité sur tablette */
+  }
+}
+
+/* =========================================================
+    RESPONSIVE — VERSION MOBILE (< 768px)
+   ========================================================= */
+@media (max-width: 768px) {
+  .section-services {
+    padding-block: clamp(
+      1.5rem,
+      6vw,
+      2.5rem
+    ); /* Réduit l’espace vertical de la section sur petits écrans */
+  }
+
+  .grille-services {
+    grid-template-columns: 1fr; /* Affiche une seule colonne pour un affichage vertical sur mobile */
+    gap: 4px; /* Laisse un léger espace entre les blocs pour la lisibilité */
+  }
+
+  .service {
+    height: 260px; /* Diminue la hauteur des blocs pour s’adapter aux écrans étroits */
+  }
+
+  .service img {
+    filter: brightness(
+      70%
+    ); /* Assombrit légèrement les images pour améliorer le contraste avec le texte */
+  }
+
+  .service h3 {
+    font-size: 1.1rem; /* Réduit la taille du texte pour éviter qu’il dépasse du bloc */
+    padding-inline: 1rem; /* Ajoute une marge interne horizontale pour plus d’air autour du texte */
+  }
+}
+
+/* =========================================================
+    RESPONSIVE — VERSION DESKTOP LARGE (> 1024px)
+   ========================================================= */
+@media (min-width: 1025px) {
+  .section-services {
+    padding-block: clamp(
+      3rem,
+      5vw,
+      5rem
+    ); /* Augmente l’espace vertical pour donner plus de respiration sur grand écran */
+  }
+
+  .grille-services {
+    /* Organisation visuelle : 2 colonnes et 2 lignes au lieu de 4 blocs côte à côte */
+    display: grid; /* Active le système de grille CSS */
+    grid-template-columns: repeat(
+      2,
+      1fr
+    ); /* Crée deux colonnes de largeur égale */
+    grid-template-rows: repeat(2, 1fr); /* Crée deux rangées de hauteur égale */
+    gap: 4px; /* Ajoute un petit espace entre les images pour un effet de grille propre */
+  }
+
+  .service {
+    height: 420px; /* Augmente la hauteur des blocs pour renforcer l’impact visuel sur desktop */
+  }
+
+  .service h3 {
+    font-size: 1.6rem; /* Agrandit le texte pour une meilleure lisibilité sur grand écran */
+  }
+}
+
+/* =========================================================
+    SECTION — APPEL À L’ACTION (PRISE DE RDV)
+   ========================================================= */
+.section-rdv {
+  background-color: var(
+    --beige-clair
+  ); /* Définit la couleur de fond principale de la section */
+  color: var(
+    --vert-olive
+  ); /* Définit la couleur du texte pour contraster avec le fond */
+  text-align: center; /* Centre le texte et les éléments horizontalement */
+  padding-block: clamp(
+    3rem,
+    6vw,
+    5rem
+  ); /* Gère l’espace vertical (haut/bas) de manière fluide selon la taille d’écran */
+}
+
+.section-rdv .contenu-rdv {
+  max-width: 900px; /* Limite la largeur du contenu pour éviter qu’il s’étale sur de trop grands écrans */
+  margin-inline: auto; /* Centre le contenu horizontalement dans la section */
+  display: flex; /* Utilise Flexbox pour disposer les éléments verticalement */
+  flex-direction: column; /* Aligne les éléments du contenu les uns en dessous des autres */
+  align-items: center; /* Centre tous les éléments horizontalement */
+  gap: 2rem; /* Ajoute un espacement uniforme entre les éléments internes */
+}
+
+/* TITRE */
+.section-rdv h2 {
+  font-family: "DM Sans", sans-serif; /* Définit une police moderne et lisible pour le titre */
+  font-size: clamp(
+    1.8rem,
+    4vw,
+    2.6rem
+  ); /* Ajuste dynamiquement la taille du texte selon la largeur de l’écran */
+  font-weight: 600; /* Rend le texte semi-gras pour une bonne visibilité */
+  line-height: 1.3; /* Définit l’espacement vertical entre les lignes du titre */
+  color: var(--vert-olive); /* Applique la couleur verte principale du thème */
+  text-transform: none; /* Conserve la casse d’origine du texte sans le mettre en majuscules */
+  max-width: 90%; /* Limite la largeur du texte pour éviter qu’il s’étale trop */
+}
+
+/* BOUTON CTA */
+.btn-rdv-cta {
+  display: inline-block; /* Permet d’appliquer des dimensions et marges tout en restant sur une ligne */
+  background-color: var(
+    --gris-clair
+  ); /* Définit la couleur de fond du bouton */
+  color: var(
+    --vert-olive
+  ); /* Applique la couleur principale au texte du bouton */
+  padding: 0.9rem 2rem; /* Ajoute de l’espace interne autour du texte (vertical et horizontal) */
+  border-radius: 6px; /* Arrondit légèrement les coins du bouton */
+  font-weight: 600; /* Rend le texte semi-gras pour le mettre en valeur */
+  text-transform: uppercase; /* Met le texte du bouton en majuscules */
+  text-decoration: none; /* Supprime tout soulignement par défaut */
+  letter-spacing: 0.03em; /* Écarte légèrement les lettres pour une meilleure lisibilité */
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15); /* Ajoute une ombre douce pour donner du relief */
+  transition: all 0.3s ease-in-out; /* Rend les changements de style fluides lors des interactions */
+}
+
+.btn-rdv-cta:hover {
+  background-color: var(
+    --accent
+  ); /* Change la couleur de fond au survol pour attirer l’attention */
+  color: #fff; /* Rend le texte blanc sur fond vert pour un meilleur contraste */
+  transform: scale(
+    1.05
+  ); /* Agrandit légèrement le bouton au survol pour un effet interactif */
+}
+
+/* =========================================================
+   VERSION TABLETTE (769px à 1024px)
+   ========================================================= */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .section-rdv {
+    padding-block: clamp(
+      2.5rem,
+      5vw,
+      4rem
+    ); /* Ajuste la hauteur de la section pour les écrans tablettes */
+  }
+
+  .section-rdv h2 {
+    font-size: clamp(
+      1.6rem,
+      3vw,
+      2.2rem
+    ); /* Réduit légèrement la taille du titre sur tablette */
+    max-width: 80%; /* Limite la largeur du texte pour une meilleure lisibilité */
+  }
+
+  .btn-rdv-cta {
+    padding: 0.8rem 1.8rem; /* Diminue l’espace interne du bouton pour s’adapter à l’écran tablette */
+    font-size: 0.95rem; /* Réduit la taille de la police pour un meilleur équilibre visuel */
+  }
+}
+
+/* =========================================================
+   VERSION MOBILE (< 768px)
+   ========================================================= */
+@media (max-width: 768px) {
+  .section-rdv {
+    padding-block: clamp(
+      2rem,
+      8vw,
+      3rem
+    ); /* Ajuste les marges verticales pour compacter la section sur mobile */
+  }
+
+  .section-rdv .contenu-rdv {
+    gap: 1.5rem; /* Réduit l’espace entre les éléments du contenu pour mieux occuper l’écran */
+  }
+
+  .section-rdv h2 {
+    font-size: clamp(
+      1.3rem,
+      6vw,
+      1.7rem
+    ); /* Réduit la taille du titre pour une meilleure lisibilité sur petits écrans */
+    padding-inline: 1rem; /* Ajoute une marge interne latérale pour éviter que le texte touche les bords */
+  }
+
+  .btn-rdv-cta {
+    padding: 0.7rem 1.6rem; /* Diminue la taille du bouton pour s’adapter à la largeur du mobile */
+    font-size: 0.9rem; /* Réduit la taille du texte pour garder une proportion harmonieuse */
+  }
+}
+
+/* =========================================================
+   VERSION DESKTOP LARGE (> 1025px)
+   ========================================================= */
+@media (min-width: 1025px) {
+  .section-rdv {
+    padding-block: clamp(
+      4rem,
+      5vw,
+      6rem
+    ); /* Augmente les marges verticales pour donner plus d’espace sur grand écran */
+  }
+
+  .section-rdv h2 {
+    font-size: clamp(
+      2rem,
+      3vw,
+      2.8rem
+    ); /* Agrandit le titre pour mieux occuper la largeur sur desktop */
+  }
+
+  .btn-rdv-cta {
+    padding: 1rem 2.5rem; /* Rend le bouton plus large et plus haut pour une présence équilibrée sur grand écran */
+    font-size: 1rem; /* Légère augmentation de la taille du texte pour améliorer la lisibilité */
+  }
+}
+/* =========================================================
+   SECTION — MARQUES DISTRIBUÉES EN MAGASIN
+   ========================================================= */
+.section-marques {
+  position: relative; /* Permet de positionner des éléments enfants en absolu (si besoin, ex: un overlay) */
+  width: 100%; /* La section occupe toute la largeur de la fenêtre */
+
+  /* Image principale */
+  background-image: url("../images/photo-bg2.webp"); /* Définit l’image de fond de la section */
+  background-position: center bottom; /* Recadrage vers le bas */
+  background-repeat: no-repeat; /* Empêche que l’image se répète si elle est plus petite que le conteneur */
+  background-size: cover; /* Ajuste l’image pour qu’elle remplisse 100% de la section sans déformation */
+
+  background-color: var(
+    --gris-sable
+  ); /* Couleur de fond visible uniquement si l’image ne se charge pas (couleur de secours) */
+  min-height: 450px; /* Hauteur minimale de la section pour garder une bonne présence visuelle */
+  padding-block: clamp(
+    1.5rem,
+    4vw,
+    2.5rem
+  ); /* Espace vertical (haut/bas) adaptable selon la taille d’écran */
+  overflow: hidden; /* Cache tout ce qui dépasse de la section (utile pour les animations de logos) */
+  display: flex; /* Active le mode flexbox pour centrer facilement le contenu */
+  align-items: center; /* Centre verticalement le contenu à l’intérieur de la section */
+  justify-content: center; /* Centre horizontalement le contenu (ex : le carrousel de logos) */
+}
+
+/* PISTE DU CARROUSEL */
+.carrousel-marques {
+  width: 100%; /* Le carrousel s’étend sur toute la largeur disponible de la section */
+  overflow: hidden; /* Masque les logos qui sortent du cadre visible pour créer un effet de défilement fluide */
+}
+
+.marques-track {
+  display: flex; /* Aligne tous les logos sur une même ligne horizontalement */
+  gap: 4rem; /* Ajoute un espacement régulier entre chaque logo */
+  animation: defilement-marques 25s linear infinite; /* Anime le défilement horizontal :
+     - durée : 25 secondes
+     - type : linéaire (vitesse constante)
+     - boucle infinie (redémarre automatiquement) */
+}
+
+/* STYLE DES LOGOS SVG (blancs unifiés) */
+.marques-track img {
+  width: 140px; /* Largeur fixe des logos pour conserver une taille homogène */
+  height: auto; /* Ajuste automatiquement la hauteur selon le ratio de l’image */
+  flex-shrink: 0; /* Empêche les logos de se réduire en taille si la fenêtre se resserre */
+  opacity: 0.95; /* Légère transparence pour un effet plus doux */
+  transition: transform 0.3s ease, opacity 0.3s ease; /* Animation fluide au survol ou changement d’opacité */
+
+  /* Tous les SVG deviennent gris anthracite */
+  filter: brightness(0) saturate(100%) invert(15%) sepia(9%) saturate(116%)
+    hue-rotate(161deg) brightness(90%) contrast(90%); /* Ajuste les tonalités du SVG pour obtenir un gris foncé uniforme */
+}
+
+/* Survol fluide */
+.marques-track img:hover {
+  opacity: 1; /* Rétablit l’opacité complète au survol */
+  transform: scale(
+    1.1
+  ); /* Agrandit légèrement le logo pour un effet interactif élégant */
+}
+
+/* ANIMATION — DÉFILEMENT CONTINU */
+@keyframes defilement-marques {
+  0% {
+    transform: translateX(
+      0
+    ); /* Position initiale du carrousel : les logos commencent à gauche */
+  }
+  100% {
+    transform: translateX(
+      -50%
+    ); /* Déplace la piste de logos vers la gauche pour créer l’effet de défilement continu */
+  }
+}
+
+/* =========================================================
+    RESPONSIVE — DESKTOP LARGE (≥ 1440px)
+   ========================================================= */
+@media (min-width: 1440px) {
+  .section-marques {
+    min-height: 480px; /* Augmente légèrement la hauteur de la section sur les écrans larges pour une meilleure proportion */
+    background-image: url("../images/photo-bg2.webp"); /* Définit l’image de fond spécifique pour la section marques */
+    background-position: center 35%; /* Décale légèrement le cadrage de l’image vers le bas pour recentrer le visuel */
+    background-size: cover; /* Étire l’image pour qu’elle couvre entièrement la section sans déformation */
+  }
+}
+
+/* =========================================================
+    RESPONSIVE — TABLETTE (769px à 1024px)
+   ========================================================= */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .section-marques {
+    background-image: url("../images/photo-bg2.webp"); /* Image de fond utilisée pour la section sur tablette */
+    background-position: center 35%; /* Repositionne légèrement l’image vers le bas pour un meilleur cadrage */
+    background-size: cover; /* Fait en sorte que l’image remplisse toute la section sans déformation */
+    min-height: 380px; /* Ajuste la hauteur pour conserver un bon équilibre visuel sur tablette */
+  }
+
+  .marques-track {
+    gap: 3rem; /* Réduit l’espace entre les logos pour s’adapter à l’écran plus étroit */
+    animation-duration: 22s; /* Ralentit légèrement le défilement pour un effet fluide sur tablette */
+  }
+
+  .marques-track img {
+    width: 110px; /* Diminue la taille des logos pour mieux s’adapter à la largeur disponible */
+  }
+}
+
+/* =========================================================
+    RESPONSIVE — MOBILE (≤ 768px)
+   ========================================================= */
+@media (max-width: 768px) {
+  .section-marques {
+    background-image: url("../images/photo-bg2.webp"); /* Image de fond utilisée sur mobile */
+    background-position: center 60%; /* Recadre l’image légèrement vers le haut pour recentrer la composition */
+    background-size: cover; /* Fait en sorte que l’image remplisse toute la section sans être déformée */
+    min-height: 320px; /* Réduit la hauteur de la section pour les petits écrans */
+    padding-block: 1.5rem; /* Définit l’espace vertical interne (haut et bas) */
+  }
+
+  .marques-track {
+    gap: 2rem; /* Réduit l’espacement entre les logos pour optimiser l’espace sur mobile */
+    animation-duration: 20s; /* Accélère légèrement le défilement pour garder une bonne dynamique */
+  }
+
+  .marques-track img {
+    width: 90px; /* Diminue la taille des logos pour éviter qu’ils ne prennent trop de place */
+    opacity: 0.9; /* Légère transparence pour un rendu plus doux visuellement */
+  }
+}
+
+/* =========================================================
+   SECTION — CONTACT
+   ========================================================= */
+.section-contact {
+  background-color: var(
+    --beige-clair
+  ); /* Définit la couleur d’arrière-plan claire de la section contact */
+  padding-block: clamp(
+    2.5rem,
+    5vw,
+    3.5rem
+  ); /* Ajoute un espacement vertical adaptable selon la taille de l’écran */
+}
+
+.contenu-contact {
+  max-width: 900px; /* Limite la largeur maximale du contenu pour une meilleure lisibilité */
+  margin: 0 auto; /* Centre le contenu horizontalement */
+  padding-inline: clamp(
+    1rem,
+    4vw,
+    2rem
+  ); /* Ajoute une marge intérieure horizontale flexible */
+}
+
+.section-contact h2 {
+  font-family: "DM Sans", sans-serif; /* Définit la police pour le titre */
+  font-size: clamp(
+    1.9rem,
+    3vw,
+    2.4rem
+  ); /* Taille de police adaptable selon l’écran */
+  margin-bottom: 0.8rem; /* Ajoute un espace sous le titre */
+}
+
+.section-contact p {
+  font-size: 1rem; /* Taille du texte du paragraphe */
+  color: var(--gris-fonce); /* Couleur du texte pour un bon contraste */
+  margin-bottom: 1.8rem; /* Espace sous chaque paragraphe */
+}
+
+.form-contact {
+  display: grid; /* Utilise une grille pour organiser les champs du formulaire */
+  grid-template-columns: 1fr; /* Tous les champs s’empilent en une seule colonne */
+  gap: 1.2rem; /* Ajoute un espace entre les éléments du formulaire */
+}
+
+.groupe-champs {
+  display: flex; /* Utilise flexbox pour empiler label et input */
+  flex-direction: column; /* Positionne le label au-dessus du champ */
+}
+
+.form-contact label {
+  margin-bottom: 0.4rem; /* Espace entre le label et le champ associé */
+  font-weight: 500; /* Poids de police moyen pour une bonne lisibilité */
+  font-size: 0.95rem; /* Taille de police légèrement réduite */
+  color: var(--gris-fonce); /* Couleur identique au texte des paragraphes */
+}
+
+.form-contact input,
+.form-contact textarea {
+  padding: 0.9rem; /* Espacement intérieur pour confort de saisie */
+  border: 1px solid #ddd; /* Bordure fine et discrète */
+  border-radius: 6px; /* Coins arrondis pour un rendu doux */
+  font-size: 1rem; /* Taille du texte cohérente avec le reste du site */
+  font-family: inherit; /* Hérite de la police du corps de texte */
+  transition: border-color 0.25s ease; /* Animation fluide lors du focus */
+}
+
+.form-contact input:focus,
+.form-contact textarea:focus {
+  outline: none; /* Supprime la bordure bleue par défaut du navigateur */
+  border-color: var(--vert-olive); /* Met en évidence le champ actif */
+  box-shadow: 0 0 4px rgba(0, 0, 0, 0.06); /* Légère ombre pour effet de focus */
+}
+
+.btn-contact {
+  padding: 1rem 2rem; /* Taille confortable du bouton */
+  background-color: var(--vert-olive); /* Couleur principale du bouton */
+  color: #fff; /* Texte blanc pour bon contraste */
+  border: none; /* Supprime la bordure par défaut */
+  border-radius: 6px; /* Coins arrondis pour cohérence visuelle */
+  font-size: 1.05rem; /* Taille de texte légèrement supérieure à la normale */
+  cursor: pointer; /* Indique l’interactivité */
+  transition: background-color 0.3s ease, transform 0.15s ease; /* Animation douce au survol */
+}
+
+.btn-contact:hover {
+  background-color: var(--accent); /* Change légèrement la couleur au survol */
+  transform: translateY(-2px); /* Crée un léger effet de soulèvement */
+}
+
+/* =========================================================
+   RESPONSIVE — TABLETTE
+   (769px à 1024px)
+   ========================================================= */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .contenu-contact {
+    max-width: 700px; /* Réduit la largeur du conteneur pour s’adapter à la tablette */
+    padding-inline: clamp(
+      1.5rem,
+      5vw,
+      2.5rem
+    ); /* Ajuste la marge intérieure horizontale selon la largeur de l’écran */
+  }
+
+  .section-contact h2 {
+    font-size: clamp(
+      2rem,
+      2.5vw,
+      2.6rem
+    ); /* Augmente légèrement la taille du titre pour garder une bonne hiérarchie visuelle */
+  }
+
+  .form-contact input,
+  .form-contact textarea {
+    font-size: 1.05rem; /* Taille de texte légèrement augmentée pour une meilleure lisibilité sur tablette */
+    padding: 1rem; /* Espacement interne plus généreux pour le confort tactile */
+  }
+
+  .btn-contact {
+    font-size: 1.15rem; /* Bouton légèrement plus grand pour la lisibilité et l’accessibilité */
+    padding: 1.2rem 2.4rem; /* Espace interne du bouton agrandi pour un meilleur équilibre visuel */
+  }
+}
+
+/* =========================================================
+   RESPONSIVE — MOBILE (≤ 768px)
+   ========================================================= */
+@media (max-width: 768px) {
+  .contenu-contact {
+    padding-inline: clamp(
+      1rem,
+      4vw,
+      1.2rem
+    ); /* Ajoute une marge interne fluide sur les côtés pour équilibrer le contenu */
+  }
+
+  .section-contact h2 {
+    font-size: clamp(
+      1.6rem,
+      4vw,
+      2rem
+    ); /* Adapte la taille du titre aux petits écrans */
+    margin-bottom: 0.5rem; /* Réduit l’espace sous le titre pour compacter le bloc */
+    text-align: left; /* Aligne le titre à gauche pour une lecture naturelle sur mobile */
+    line-height: 1.25; /* Ajuste l’interligne pour plus de lisibilité */
+    padding-left: 0.3rem; /* Décale légèrement le texte pour l’aligner avec les champs du formulaire */
+    max-width: 32ch; /* Limite la largeur du texte pour éviter les lignes trop longues */
+  }
+
+  .section-contact p {
+    font-size: 0.95rem; /* Réduit légèrement la taille du texte du paragraphe */
+    line-height: 1.45; /* Ajuste la hauteur de ligne pour un bon confort de lecture */
+    margin-bottom: 1.3rem; /* Espacement équilibré avant le formulaire */
+    text-align: left; /* Aligne le texte sur le même axe que le titre */
+    padding-left: 0.3rem; /* Maintient l’alignement avec le titre */
+    max-width: 34ch; /* Limite la largeur du paragraphe pour un bon équilibre visuel */
+  }
+
+  .form-contact input,
+  .form-contact textarea {
+    font-size: 0.95rem; /* Ajuste la taille du texte des champs pour le mobile */
+    padding: 0.8rem; /* Réduit légèrement le padding pour économiser de l’espace */
+  }
+
+  .btn-contact {
+    width: 100%; /* Le bouton occupe toute la largeur sur mobile pour être facilement cliquable */
+    font-size: 1rem; /* Taille lisible sur petit écran */
+    padding: 0.9rem 1.8rem; /* Espacement interne confortable pour le tactile */
+  }
+}
+
+/* MESSAGE DE CONFIRMATION — FORMULAIRE CONTACT */
+#form-message {
+  margin-top: 1rem; /* Espace au-dessus du message */
+  font-size: 1rem; /* Taille de texte lisible sur tous les écrans */
+  font-weight: 600; /* Texte légèrement accentué */
+  text-align: center; /* Centré sous le bouton */
+  color: #2e7d32; /* Vert succès */
+  opacity: 0; /* Invisible par défaut */
+  transform: translateY(-10px); /* Position initiale légèrement plus haute */
+  transition: opacity 0.6s ease, transform 0.6s ease; /* Animation plus visible et douce */
+}
+
+/* ✅ Message visible (le JS ajoute cette classe) */
+#form-message.visible {
+  opacity: 1;
+  transform: translateY(6px); /* Apparition plus marquée vers le bas */
+}
+
+/* ❌ Message d’erreur */
+#form-message.error {
+  color: #c62828; /* Rouge d’erreur */
+}
+/* =========================================================
+    FOOTER — STYLE GÉNÉRAL (VERSION AFFINÉE)
+   ========================================================= */
+.site-footer {
+  background-color: var(
+    --texte-noir
+  ); /* Définit la couleur d’arrière-plan sombre du pied de page */
+  color: var(
+    --texte-clair
+  ); /* Applique une couleur de texte claire pour le contraste */
+  font-family: "DM Sans", sans-serif; /* Utilise la même police que le reste du site pour la cohérence */
+  padding-block: clamp(
+    2rem,
+    4vw,
+    3.5rem
+  ); /* Définit un espacement vertical adaptable selon la taille d’écran */
+}
+
+.footer-container {
+  display: grid; /* Active la grille CSS pour structurer le contenu du footer */
+  grid-template-columns: repeat(
+    4,
+    1fr
+  ); /* Crée quatre colonnes de largeur égale */
+  gap: clamp(
+    3rem,
+    5vw,
+    4rem
+  ); /* Ajoute un espacement fluide entre les colonnes */
+  max-width: 1250px; /* Limite la largeur totale du footer pour éviter qu’il s’étale trop */
+  margin-inline: auto; /* Centre le footer horizontalement dans la page */
+  padding-inline: clamp(
+    2rem,
+    6vw,
+    4rem
+  ); /* Ajoute une marge intérieure horizontale adaptable */
+}
+
+/* Colonnes de contenu */
+.footer-col h3,
+.footer-col h4 {
+  font-weight: 700; /* Met les titres en gras pour renforcer leur hiérarchie visuelle */
+  margin-bottom: 1rem; /* Ajoute un espacement sous les titres pour aérer la colonne */
+  font-size: 1.15rem; /* Taille de police légèrement plus grande que le texte courant */
+  color: var(
+    --texte-clair
+  ); /* Utilise une couleur claire pour un bon contraste sur fond sombre */
+}
+
+.footer-col p,
+.footer-col li,
+.footer-col a {
+  font-size: 0.95rem; /* Définit une taille de texte lisible mais discrète pour le contenu */
+  line-height: 1.7; /* Augmente l’interligne pour améliorer la lecture */
+  color: #ddd; /* Couleur gris clair pour un contraste doux avec le fond */
+  text-decoration: none; /* Supprime les soulignements sur les liens */
+  transition: color 0.3s ease, transform 0.3s ease; /* Ajoute une transition fluide sur la couleur et les mouvements au survol */
+}
+
+.footer-col p {
+  margin-bottom: 1rem; /* Espace entre paragraphes pour éviter les blocs trop serrés */
+  max-width: 90%; /* Limite la largeur du texte pour un confort de lecture */
+}
+
+/* Effet hover sur les liens */
+.footer-col a:hover {
+  color: var(
+    --vert-olive
+  ); /* Change la couleur du lien au survol pour attirer l’attention */
+  transform: scale(
+    1.08
+  ); /* Légère mise en avant visuelle en agrandissant le lien */
+  display: inline-block; /* Nécessaire pour appliquer correctement la transformation */
+}
+
+/* Listes (liens & horaires) */
+.footer-col ul {
+  list-style: none; /* Supprime les puces des listes pour un style plus propre */
+  margin: 0; /* Supprime la marge par défaut de la liste */
+  padding: 0; /* Supprime le retrait par défaut à gauche */
+}
+
+.footer-col li + li {
+  margin-top: 0.5rem; /* Ajoute un petit espacement entre chaque élément de liste */
+}
+
+/* Icônes sociales */
+.social-icons {
+  display: flex; /* Utilise Flexbox pour placer les icônes sur une ligne */
+  justify-content: flex-start; /* Aligne les icônes sur la gauche du conteneur */
+  align-items: center; /* Centre verticalement les icônes dans la ligne */
+  gap: 1.2rem; /* Espace régulier entre chaque icône */
+  margin-top: 0.8rem; /* Ajoute un espace au-dessus du bloc d’icônes */
+}
+
+.social-icons li {
+  display: flex; /* Permet de centrer les icônes dans leurs conteneurs */
+  align-items: center; /* Aligne verticalement les éléments à l’intérieur du <li> */
+  justify-content: center; /* Centre horizontalement l’icône dans le <li> */
+  line-height: 0; /* Supprime l’espace vertical ajouté par défaut au texte */
+}
+
+.social-icons a {
+  display: flex; /* Fait de chaque lien un conteneur flexible */
+  align-items: center; /* Centre l’icône verticalement */
+  justify-content: center; /* Centre l’icône horizontalement */
+  width: 34px; /* Taille carrée du bouton d’icône */
+  height: 34px;
+  text-decoration: none; /* Supprime le soulignement sur les liens */
+}
+
+.social-icons img {
+  width: 22px; /* Taille de l’image SVG ou PNG de l’icône */
+  height: 22px;
+  object-fit: contain; /* Empêche la déformation de l’image */
+  filter: brightness(0) invert(1); /* Rend les icônes blanches sur fond sombre */
+  opacity: 0.9; /* Légère transparence pour un effet plus doux */
+  transition: transform 0.3s ease, opacity 0.3s ease; /* Animation fluide au survol */
+}
+
+.social-icons img:hover {
+  transform: scale(1.2); /* Agrandit l’icône au survol pour attirer l’œil */
+  opacity: 1; /* Rend l’icône complètement opaque */
+}
+
+/* Bas de page */
+.footer-bottom {
+  border-top: 1px solid var(--verre-bordure); /* Ligne séparatrice discrète au-dessus du bas de page */
+  text-align: center; /* Centre le texte horizontalement */
+  margin-top: 2.5rem; /* Espace avant la bordure supérieure */
+  padding-top: 1.2rem; /* Espace intérieur au-dessus du texte */
+  font-size: 0.9rem; /* Taille de texte plus petite pour la zone légale */
+  color: #bbb; /* Couleur gris clair pour un rendu discret */
+}
+
+/* =========================================================
+    TABLETTE (769px à 1024px)
+   ========================================================= */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .footer-container {
+    grid-template-columns: repeat(
+      2,
+      1fr
+    ); /* Passe la grille à deux colonnes sur tablette */
+    gap: 2rem 3rem; /* Définit les espacements entre les colonnes et les lignes */
+    padding-inline: 2.5rem; /* Ajoute une marge intérieure horizontale équilibrée */
+  }
+
+  .footer-col {
+    text-align: left; /* Aligne le contenu des colonnes à gauche pour plus de lisibilité */
+  }
+
+  .social-icons {
+    justify-content: flex-start; /* Aligne les icônes sociales à gauche du conteneur */
+  }
+}
+
+/* =========================================================
+    MOBILE (≤ 768px)
+   ========================================================= */
+@media (max-width: 768px) {
+  .footer-container {
+    grid-template-columns: 1fr; /* Passe la mise en page en une seule colonne sur mobile */
+    text-align: left; /* Aligne tout le contenu à gauche pour une lecture naturelle */
+    gap: 1.5rem; /* Espace vertical entre les sections du footer */
+    padding-inline: 1.2rem; /* Réduit les marges latérales pour mieux utiliser l’espace */
+  }
+
+  .footer-col h3,
+  .footer-col h4 {
+    font-size: 1.05rem; /* Réduit légèrement la taille des titres pour s’adapter aux petits écrans */
+  }
+
+  .footer-bottom {
+    font-size: 0.85rem; /* Diminue la taille du texte du bas de page pour un rendu équilibré */
+  }
+
+  .social-icons {
+    justify-content: flex-start; /* Aligne les icônes sociales à gauche sur mobile */
+  }
+}

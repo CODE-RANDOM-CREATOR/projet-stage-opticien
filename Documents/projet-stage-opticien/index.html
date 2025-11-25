@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Le Comptoir des Opticiens</title>
+
+    <!-- Font Google -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Font Awesome pour les flèches -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+      integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+
+    <!-- Feuille de style principale -->
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+
+  <body>
+    <!-- ===== Header mobile ===== -->
+    <header class="header header-mobile-only">
+      <div class="header-mobile">
+        <figure class="icone-burger">
+          <img src="images/icones/menu.svg" alt="Menu" />
+        </figure>
+
+        <div class="logo-mobile">
+          <h1>
+            <strong>Le Comptoir.</strong><br />
+            <em class="sous-ligne">des Opticiens</em>
+          </h1>
+        </div>
+
+        <figure class="icone-panier">
+          <img src="images/icones/shopping-cart.svg" alt="Panier" />
+        </figure>
+      </div>
+    </header>
+
+    <!-- ===== Header desktop / tablette ===== -->
+    <header class="header header-desktop-only">
+      <nav class="nav-principale">
+        <ul>
+          <li><a href="#">Examen des yeux</a></li>
+          <li><a href="#">Lunettes</a></li>
+          <li><a href="#">Verres de contact</a></li>
+          <li><a href="#">Boutiques</a></li>
+          <li><a class="btn-rdv" href="#">Prendre rendez-vous</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <!-- =========================
+      SECTION PRINCIPALE — SLIDER PERSPECTIVE
+      ========================= -->
+    <main>
+      <section class="perspective-slider" aria-label="Showroom du magasin">
+        <div class="container">
+          <div class="slide">
+            <article
+              class="item"
+              style="background-image: url('images/photo-opticien-1.webp')"
+            >
+              <div class="content">
+                <h2 class="name">Vitrine</h2>
+                <p class="des">Découvrez notre façade moderne et lumineuse.</p>
+                <button type="button">Voir plus</button>
+              </div>
+            </article>
+
+            <article
+              class="item"
+              style="background-image: url('images/photo-opticien-2.webp')"
+            >
+              <div class="content">
+                <h2 class="name">Salle d’examen</h2>
+                <p class="des">
+                  Un espace dédié à votre confort visuel et votre bien-être.
+                </p>
+                <button type="button">Voir plus</button>
+              </div>
+            </article>
+
+            <article
+              class="item"
+              style="background-image: url('images/photo-opticien-3.webp')"
+            >
+              <div class="content">
+                <h2 class="name">Montures</h2>
+                <p class="des">
+                  Explorez nos collections de montures design et tendances.
+                </p>
+                <button type="button">Voir plus</button>
+              </div>
+            </article>
+
+            <article
+              class="item"
+              style="background-image: url('images/photo-opticien-4.webp')"
+            >
+              <div class="content">
+                <h2 class="name">Atelier</h2>
+                <p class="des">
+                  Un savoir-faire artisanal pour ajuster vos lunettes à la
+                  perfection.
+                </p>
+                <button type="button">Voir plus</button>
+              </div>
+            </article>
+
+            <article
+              class="item"
+              style="background-image: url('images/photo-opticien-5.webp')"
+            >
+              <div class="content">
+                <h2 class="name">Accueil</h2>
+                <p class="des">
+                  Une équipe à votre écoute pour un service personnalisé.
+                </p>
+                <button type="button">Voir plus</button>
+              </div>
+            </article>
+          </div>
+
+          <!-- Boutons de navigation -->
+          <div class="button" aria-label="Contrôles du carrousel">
+            <button class="prev" type="button" aria-label="Précédent">
+              <i class="fa-solid fa-arrow-left"></i>
+            </button>
+            <button class="next" type="button" aria-label="Suivant">
+              <i class="fa-solid fa-arrow-right"></i>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================
+     SECTION PRÉSENTATION
+     ========================= -->
+      <section
+        class="section-presentation"
+        aria-labelledby="titre-presentation"
+      >
+        <div class="contenu">
+          <!-- Colonne gauche : texte principal -->
+          <div class="texte">
+            <h2 id="titre-presentation">
+              Bienvenue chez <strong>Le Comptoir des Opticiens</strong>
+            </h2>
+            <p>
+              Lorem ipsum dolor sit amet, consectetur adipiscing elit. Quisque
+              posuere fermentum lorem, sed facilisis erat vehicula id. Aenean
+              pretium, ligula sit amet placerat accumsan, libero purus tincidunt
+              sem, in tempor lectus urna eget arcu.
+            </p>
+            <p>
+              Vivamus dignissim, ipsum a fermentum cursus, est lacus interdum
+              nulla, vel tincidunt elit velit vitae urna. In convallis sagittis
+              diam, a sodales nunc posuere a. Etiam nec ultrices mi, et
+              efficitur metus. Nam at orci vel lorem pulvinar vulputate sed sed
+              lacus.
+            </p>
+          </div>
+
+          <!-- Colonne droite : image illustrative -->
+          <figure class="image">
+            <img
+              src="images/photo-presentation.webp"
+              alt="Client lors d’un examen de la vue"
+            />
+          </figure>
+        </div>
+      </section>
+
+      <!-- ===============================
+     SECTION — SERVICES DU MAGASIN
+     Présente les 4 grandes catégories de prestations
+     =============================== -->
+      <section class="section-services" aria-label="Nos services optiques">
+        <div class="grille-services">
+          <!-- Bloc 1 — Soins oculaires -->
+          <article class="service">
+            <img src="images/examen-vue.webp" alt="Soins oculaires complets" />
+            <h3>Examen de la vue</h3>
+          </article>
+
+          <!-- Bloc 2 — Lunettes -->
+          <article class="service">
+            <img src="images/lunettes.webp" alt="Lunettes" />
+            <h3>Lunettes</h3>
+          </article>
+
+          <!-- Bloc 3 — Lentilles -->
+          <article class="service">
+            <img
+              src="images/lentille-contact.webp"
+              alt="Lentilles de contact"
+            />
+            <h3>Lentilles de contact</h3>
+          </article>
+
+          <!-- Bloc 4 — Lunettes de soleil -->
+          <article class="service">
+            <img
+              src="images/lunette-soleil.webp"
+              alt="Lunettes de soleil sur ordonnance"
+            />
+            <h3>Lunettes de soleil</h3>
+          </article>
+        </div>
+      </section>
+
+      <!-- ===============================
+   SECTION — PRISE DE RENDEZ-VOUS
+   =============================== -->
+      <section class="section-rdv" aria-label="Planifier une visite">
+        <div class="contenu-rdv">
+          <h2>Planifiez votre prochaine visite maintenant</h2>
+
+          <a href="#rdv-form" class="btn-rdv-cta" id="btn-rdv"
+            >Prendre un rendez-vous</a
+          >
+
+          <!-- Formulaire caché au départ -->
+          <form
+            id="rdv-form"
+            class="form-rdv"
+            action="backend/rendezvous.php"
+            method="post"
+            hidden
+          >
+            <div class="groupe-champs">
+              <label for="rdv-nom">Nom / Prénom</label>
+              <input type="text" id="rdv-nom" name="nom" required />
+            </div>
+
+            <div class="groupe-champs">
+              <label for="rdv-email">Email</label>
+              <input type="email" id="rdv-email" name="email" required />
+            </div>
+
+            <div class="groupe-champs">
+              <label for="rdv-tel">Téléphone</label>
+              <input type="tel" id="rdv-tel" name="telephone" />
+            </div>
+
+            <div class="groupe-champs">
+              <label for="rdv-date">Date souhaitée</label>
+              <input type="date" id="rdv-date" name="date" />
+            </div>
+
+            <div class="groupe-champs">
+              <label for="rdv-message">Message</label>
+              <textarea id="rdv-message" name="message" rows="5"></textarea>
+            </div>
+
+            <button type="submit" class="btn-contact">
+              Envoyer ma demande
+            </button>
+            <p id="rdv-message-box" aria-live="polite"></p>
+          </form>
+        </div>
+      </section>
+
+      <!-- =========================================================
+     SECTION — MARQUES DISTRIBUÉES EN MAGASIN
+     ========================================================= -->
+      <section class="section-marques" aria-label="Nos marques partenaires">
+        <div class="carrousel-marques">
+          <div class="marques-track">
+            <img src="images/icones/ray-ban.svg" alt="Ray-Ban" />
+            <img src="images/icones/oakley.svg" alt="Oakley" />
+            <img src="images/icones/persol.svg" alt="Persol" />
+            <img src="images/icones/boss-hugo-boss.svg" alt="Hugo Boss" />
+            <img src="images/icones/gucci.svg" alt="Gucci" />
+            <img src="images/icones/zeiss.svg" alt="Zeiss" />
+            <img src="images/icones/giorgio-armani.svg" alt="giorgio-armani" />
+            <img src="images/icones/guess-logo.svg" alt="guess-logo" />
+
+            <!-- 🔁 Duplication des logos pour un défilement infini fluide -->
+            <img src="images/icones/ray-ban.svg" alt="Ray-Ban" />
+            <img src="images/icones/oakley.svg" alt="Oakley" />
+            <img src="images/icones/persol.svg" alt="Persol" />
+            <img src="images/icones/boss-hugo-boss.svg" alt="Hugo Boss" />
+            <img src="images/icones/gucci.svg" alt="Gucci" />
+            <img src="images/icones/zeiss.svg" alt="Zeiss" />
+            <img src="images/icones/giorgio-armani.svg" alt="g" />
+            <img src="images/icones/guess-logo.svg" alt="guess-logo" />
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================
+     SECTION — CONTACT
+     ========================================================= -->
+      <section class="section-contact" aria-label="Contactez-nous">
+        <div class="contenu-contact">
+          <h2>Contactez <strong>Le Comptoir des Opticiens</strong></h2>
+          <p>
+            Une question ? Besoin d’un rendez-vous ? Remplissez le formulaire
+            ci-dessous et nous vous répondrons sous 24 h.
+          </p>
+          <!-- Formulaire de contact utilisateur -->
+          <form
+            id="contact-form"
+            class="form-contact"
+            action="backend/contact.php"
+            method="post"
+          >
+            <div class="groupe-champs">
+              <label for="nom">Nom / Prénom</label>
+              <input type="text" id="nom" name="nom" required />
+            </div>
+            <div class="groupe-champs">
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email" required />
+            </div>
+            <div class="groupe-champs">
+              <label for="telephone">Téléphone</label>
+              <input type="tel" id="telephone" name="telephone" />
+            </div>
+            <div class="groupe-champs">
+              <label for="message">Message</label>
+              <textarea
+                id="message"
+                name="message"
+                rows="5"
+                required
+              ></textarea>
+            </div>
+            <button type="submit" class="btn-contact">
+              Envoyer le message
+            </button>
+            <p id="form-message" class="visible">
+              Merci, votre message a bien été enregistré.
+            </p>
+          </form>
+        </div>
+      </section>
+
+      <!-- =========================================================
+     SECTION — FOOTER DU SITE
+     ========================================================= -->
+      <footer class="site-footer" aria-label="Pied de page du site">
+        <div class="footer-container">
+          <!-- 📍 Bloc coordonnées -->
+          <div class="footer-col contact">
+            <h3>Le Comptoir des Opticiens</h3>
+            <p>C. CIAL LES GLERIATES<br />38360 SASSENAGE</p>
+            <p>📞 <a href="tel:+33474985523">04 76 87 11 09</a></p>
+            <p>
+              <a href="mailto:contact@lecomptoirdesopticiens.fr"
+                >contact@lecomptoirdesopticiens.fr</a
+              >
+            </p>
+          </div>
+
+          <!-- 🕒 Bloc horaires -->
+          <div class="footer-col horaires">
+            <h4>Horaires d’ouverture</h4>
+            <ul>
+              <li>Lundi : 9h30 – 12h / 14h – 19h</li>
+              <li>Mardi au Vendredi : 9h – 12h / 14h – 19h</li>
+              <li>Samedi : 9h00 – 12h / 14h00 - 19h00</li>
+              <li>Dimanche : Fermé</li>
+            </ul>
+          </div>
+
+          <!-- 🔗 Bloc liens utiles -->
+          <div class="footer-col liens">
+            <h4>Liens utiles</h4>
+            <ul>
+              <li><a href="/mentions-legales.html">Mentions légales</a></li>
+              <li>
+                <a href="/politique-confidentialite.html"
+                  >Politique de confidentialité</a
+                >
+              </li>
+              <li><a href="/accessibilite.html">Accessibilité</a></li>
+              <li><a href="/plan-du-site.html">Plan du site</a></li>
+            </ul>
+          </div>
+
+          <!-- 🌐 Bloc réseaux sociaux -->
+          <div class="footer-col reseaux">
+            <h4>Suivez-nous</h4>
+            <ul class="social-icons">
+              <li>
+                <a href="#" aria-label="Facebook"
+                  ><img src="images/icones/facebook.svg" alt=""
+                /></a>
+              </li>
+              <li>
+                <a href="#" aria-label="Instagram"
+                  ><img src="images/icones/instagram.svg" alt=""
+                /></a>
+              </li>
+              <li>
+                <a href="#" aria-label="LinkedIn"
+                  ><img src="images/icones/linkedin.svg" alt=""
+                /></a>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 🧾 Copyright -->
+        <div class="footer-bottom">
+          <p>© 2025 Le Comptoir des Opticiens — Tous droits réservés.</p>
+        </div>
+      </footer>
+    </main>
+
+    <!-- Script du carrousel -->
+    <script src="js/slider.js"></script>
+
+    <!-- Script du formulaire de contact -->
+    <script src="js/contact.js"></script>
+
+    <!-- Script du formulaire de rendez-vous -->
+    <script src="js/rdv.js"></script>
+  </body>
+</html>
